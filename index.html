@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Documento HTML con Webchat</title>
+
+    <!-- Estilos simples para visualizar mejor -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            background-color: #f9f9f9;
+            color: #333;
+        }
+        header {
+            background-color: #4a90e2;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+        h1 { margin: 0; }
+        nav {
+            background-color: #333;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 15px 0;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-right: 15px;
+        }
+        nav a:hover { text-decoration: underline; }
+        main {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        footer {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9em;
+            color: #777;
+        }
+        .form-status {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+
+    <!-- Recursos del Webchat (CSS) -->
+    <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+</head>
+<body>
+
+    <!-- Encabezado principal -->
+    <header>
+        <h1>Bienvenido a mi página</h1>
+    </header>
+
+    <!-- Barra de navegación -->
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto">Contacto</a>
+    </nav>
+
+    <!-- Contenido principal -->
+    <main>
+        <section id="inicio">
+            <h2>Inicio</h2>
+            <p>Este es un documento HTML básico con un <strong>webchat integrado</strong> de Botpress. Encontrarás las etiquetas esenciales y el chat funcionando en modo standalone.</p>
+        </section>
+
+        <section id="sobre-mi">
+            <h2>Sobre mí</h2>
+            <p>Aquí puedes escribir información sobre ti o sobre el sitio.</p>
+            <h3>Lista de ejemplo</h3>
+            <ul>
+                <li>Elemento uno</li>
+                <li>Elemento dos</li>
+                <li>Elemento tres</li>
+            </ul>
+            <h3>Imagen de ejemplo</h3>
+            <svg width="300" height="150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Imagen de ejemplo">
+                <rect width="300" height="150" fill="#e0e0e0" rx="5" />
+                <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-family="Arial, sans-serif" font-size="16">Imagen de ejemplo (300x150)</text>
+            </svg>
+        </section>
+
+        <section id="contacto">
+            <h2>Contacto</h2>
+            <form id="contact-form">
+                <label for="nombre">Nombre:</label><br>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required><br><br>
+
+                <label for="email">Correo electrónico:</label><br>
+                <input type="email" id="email" name="email" placeholder="tu@email.com" required><br><br>
+
+                <label for="mensaje">Mensaje:</label><br>
+                <textarea id="mensaje" name="mensaje" rows="4" cols="30" placeholder="Escribe tu mensaje..." required></textarea><br><br>
+
+                <button type="submit">Enviar</button>
+                <p id="form-status" class="form-status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>&copy; 2026 Mi Sitio Web. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Manejo del formulario -->
+    <script>
+        document.getElementById("contact-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const status = document.getElementById("form-status");
+            status.textContent = "Mensaje enviado correctamente (simulación local).";
+            this.reset();
+        });
+    </script>
+
+    <!-- Recursos del Webchat (JS + inicialización) -->
+    <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+    <script>
+      const botConfigUrl = "https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/3ce5bebd-3124-4959-8042-ade71c9d36e5/config";
+
+      fetch(botConfigUrl)
+        .then((res) => {
+          if (!res.ok) {
+            throw new Error(`Error HTTP ${res.status}`);
+          }
+          return res.json();
+        })
+        .then((data) => {
+          const webchatConfig = data?.webchat ?? {};
+          if (typeof VdkEdgeWebchat !== "undefined" && typeof VdkEdgeWebchat.mount === "function") {
+            VdkEdgeWebchat.mount({
+              ...webchatConfig,
+              mode: "standalone",
+              baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host",
+              botId: "3ce5bebd-3124-4959-8042-ade71c9d36e5"
+            });
+          } else {
+            throw new Error("VdkEdgeWebchat no se cargó correctamente.");
+          }
+        })
+        .catch((err) => console.error("Error al cargar el webchat:", err));
+    </script>
+</body>
+</html>
